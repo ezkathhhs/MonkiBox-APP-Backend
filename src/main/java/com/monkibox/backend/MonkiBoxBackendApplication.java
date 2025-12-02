@@ -18,7 +18,7 @@ public class MonkiBoxBackendApplication {
 	@Bean
 	CommandLineRunner initData(UserRepository userRepository) {
 		return args -> {
-			// Verificamos si ya existe para no duplicarlo
+			// 1. ADMIN (Ya lo tienes)
 			if (userRepository.findByEmail("admin@monkibox.com").isEmpty()) {
 				User admin = new User();
 				admin.setEmail("admin@monkibox.com");
@@ -27,6 +27,17 @@ public class MonkiBoxBackendApplication {
 
 				userRepository.save(admin);
 				System.out.println("👑 ¡Usuario ADMIN creado automáticamente: admin@monkibox.com / admin123!");
+			}
+
+			// 2. SOPORTE (NUEVO)
+			if (userRepository.findByEmail("soporte@monkibox.com").isEmpty()) {
+				User support = new User();
+				support.setEmail("soporte@monkibox.com");
+				support.setPassword("soporte123");
+				support.setRole("SUPPORT"); // Rol nuevo
+
+				userRepository.save(support);
+				System.out.println("🛠️ ¡Usuario SOPORTE creado automaticamente: soporte@monkibox.com / soporte123!");
 			}
 		};
 	}
